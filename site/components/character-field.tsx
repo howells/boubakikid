@@ -148,6 +148,11 @@ export default function CharacterField({
     };
 
     const onTouch = (e: TouchEvent) => {
+      // Cancelling a touch also cancels its click, so leave the controls alone
+      if (e.target instanceof Element && e.target.closest("a, button")) {
+        return;
+      }
+
       e.preventDefault();
 
       const [touch] = e.touches;

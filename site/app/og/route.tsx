@@ -26,7 +26,7 @@ const loadGeistMono = async () => {
     return null;
   }
 
-  const fontUrl = /src:\s*url\((?<url>[^)]+)\)\s*format\('woff2'\)/u.exec(
+  const fontUrl = /src:\s*url\((?<url>[^)]+)\)\s*format\('truetype'\)/u.exec(
     await css.text()
   )?.groups?.url;
 
