@@ -7,3 +7,9 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+
+# First-party packages are exempt from the one-day release-age wait, by name.
+# Third-party packages still wait.
+minimumReleaseAgeExclude:
+  - "@howells/lint"
+  - boubakikid

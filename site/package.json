@@ -11,7 +11,7 @@
     "lint:fix": "howells-fix ."
   },
   "dependencies": {
-    "boubakikid": "^1.0.1",
+    "boubakikid": "^2.0.0",
     "nanoid": "^5.1.16",
     "next": "16.4.5",
     "react": "^19.2.5",

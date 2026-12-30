@@ -31,8 +31,8 @@ importers:
   site:
     dependencies:
       boubakikid:
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^2.0.0
+        version: 2.0.0
       nanoid:
         specifier: ^5.1.16
         version: 5.1.16
@@ -1661,8 +1661,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  boubakikid@1.0.1:
-    resolution: {integrity: sha512-shIL9dpeiHH1uhBl5vovBc0GUTKB9do0QtAyQ0FjXmHFAMMwG9mhF+iKBym0Z/iny1p1lWUFY33KTjPyBXShrQ==}
+  boubakikid@2.0.0:
+    resolution: {integrity: sha512-1k2hQW5hAoTSz/+HhTlFdDaarIALvHzLrg/4507g6xnXIj1IccH1uhKBce4NDFI8BjdIzMfu2trsrNlbeGhuVQ==}
 
   braces@3.0.3:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
@@ -3742,7 +3742,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.46: {}
 
-  boubakikid@1.0.1:
+  boubakikid@2.0.0:
     dependencies:
       nanoid: 5.1.16
 
