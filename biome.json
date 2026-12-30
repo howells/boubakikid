@@ -1,3 +1,0 @@
-{
-  "extends": ["@howells/lint/biome/core"]
-}

@@ -23,7 +23,7 @@ export const tinyId = customAlphabet(ALPHABET, 8);
 /**
  * Create a custom ID generator with the boubakikid alphabet.
  *
- * @param length Number of characters in the generated ID.
+ * @param length - Number of characters in the generated ID.
  * @returns A function that generates IDs of the specified length.
  *
  * @example
@@ -32,9 +32,7 @@ export const tinyId = customAlphabet(ALPHABET, 8);
  * console.log(token()); // "23raouhq65fe3ppdfnp9s"
  * ```
  */
-export function createId(length: number) {
-  return customAlphabet(ALPHABET, length);
-}
+export const createId = (length: number) => customAlphabet(ALPHABET, length);
 
 /** The alphabet used by all generators. */
 export { ALPHABET };

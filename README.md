@@ -1,7 +1,6 @@
 # boubakikid
 
-[![npm version](https://img.shields.io/npm/v/boubakikid)](https://www.npmjs.com/package/boubakikid)
-[![license](https://img.shields.io/npm/l/boubakikid)](https://github.com/howells/boubakikid/blob/main/LICENSE)
+[![npm version](https://img.shields.io/npm/v/boubakikid)](https://www.npmjs.com/package/boubakikid) [![license](https://img.shields.io/npm/l/boubakikid)](https://github.com/howells/boubakikid/blob/main/LICENSE)
 
 Short random IDs that look round. The alphabet is lowercase letters and digits, without the spiky and straight ones.
 
@@ -23,13 +22,13 @@ npm install boubakikid
 ```typescript
 import { id, shortId, tinyId, createId } from "boubakikid";
 
-id();       // "ohstnp6rutsu8f"  (14 characters, ~64 bits)
-shortId();  // "u3to6spt8n"      (10 characters, ~46 bits)
-tinyId();   // "j3heeta6"        (8 characters, ~37 bits)
+id(); // "ohstnp6rutsu8f" (14 characters, ~64 bits)
+shortId(); // "u3to6spt8n" (10 characters, ~46 bits)
+tinyId(); // "j3heeta6" (8 characters, ~37 bits)
 
 // Any other length
 const token = createId(21);
-token();    // "23raouhq65fe3ppdfnp9s"  (~96 bits)
+token(); // "23raouhq65fe3ppdfnp9s" (~96 bits)
 ```
 
 It works in Node and in browsers, and ships with TypeScript types. `require("boubakikid")` needs Node 20.19+ or 22.12+, because nanoid 5 is an ES module.
@@ -38,7 +37,7 @@ It works in Node and in browsers, and ships with TypeScript types. `require("bou
 
 Every ID is random, so repeats are possible. This is how many you can make before the chance of any repeat reaches the level shown:
 
-| | 1 in a million | 1 in 100 | Use it for |
+|  | 1 in a million | 1 in 100 | Use it for |
 | --- | --- | --- | --- |
 | `tinyId()` | 460 | 46,000 | Small sets, with a uniqueness check |
 | `shortId()` | 11,000 | 1.1 million | Public slugs and short codes, with a uniqueness check |

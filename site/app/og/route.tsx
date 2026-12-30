@@ -10,24 +10,41 @@ const HEIGHT = 630;
 const CHAR_SIZE = 22;
 const SPACING = 32;
 
-function seededRandom(seed: number) {
-  const x = Math.sin(seed) * 10000;
+const seededRandom = (seed: number) => {
+  const x = Math.sin(seed) * 10_000;
+
   return x - Math.floor(x);
-}
+};
 
-export async function GET() {
-  // Load Geist Mono font
-  const fontData = await fetch(
+const loadGeistMono = async () => {
+  const css = await fetch(
     "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap",
-  ).then((res) => res.text());
+    { next: { revalidate: 86_400 } }
+  );
 
-  const fontUrl = fontData.match(
-    /src:\s*url\(([^)]+)\)\s*format\('woff2'\)/,
-  )?.[1];
+  if (!css.ok) {
+    return null;
+  }
 
-  const font = fontUrl
-    ? await fetch(fontUrl).then((res) => res.arrayBuffer())
-    : null;
+  const fontUrl = /src:\s*url\((?<url>[^)]+)\)\s*format\('woff2'\)/u.exec(
+    await css.text()
+  )?.groups?.url;
+
+  if (fontUrl === undefined) {
+    return null;
+  }
+
+  const font = await fetch(fontUrl, { next: { revalidate: 86_400 } });
+
+  if (!font.ok) {
+    throw new Error(`Geist Mono failed to load: ${font.status}`);
+  }
+
+  return await font.arrayBuffer();
+};
+
+export const GET = async () => {
+  const font = await loadGeistMono();
 
   const cols = Math.floor(WIDTH / SPACING);
   const rows = Math.floor(HEIGHT / SPACING);
@@ -40,8 +57,8 @@ export async function GET() {
 
   const chars: { char: string; x: number; y: number; isLabel: boolean }[] = [];
 
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
+  for (let row = 0; row < rows; row += 1) {
+    for (let col = 0; col < cols; col += 1) {
       const x = offsetX + col * SPACING;
       const y = offsetY + row * SPACING;
 
@@ -68,6 +85,17 @@ export async function GET() {
         });
       }
     }
+  }
+
+  const options: ConstructorParameters<typeof ImageResponse>[1] = {
+    height: HEIGHT,
+    width: WIDTH,
+  };
+
+  if (font) {
+    options.fonts = [
+      { data: font, name: "Geist Mono", style: "normal", weight: 400 },
+    ];
   }
 
   return new ImageResponse(
@@ -98,21 +126,6 @@ export async function GET() {
         </div>
       ))}
     </div>,
-    {
-      width: WIDTH,
-      height: HEIGHT,
-      ...(font
-        ? {
-            fonts: [
-              {
-                name: "Geist Mono",
-                data: font,
-                style: "normal" as const,
-                weight: 400 as const,
-              },
-            ],
-          }
-        : {}),
-    },
+    options
   );
-}
+};
