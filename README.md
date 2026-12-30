@@ -69,7 +69,10 @@ The name comes from the [bouba/kiki effect](https://en.wikipedia.org/wiki/Bouba/
 
 ## Upgrading from 1.x
 
-2.0 drops 0, 1, 4, 7, i, l and y, and each ID is one character longer. The functions are the same, and IDs you have already stored still work. Before you upgrade, check any column, validation rule or route that expects exactly 13, 9 or 7 characters.
+2.0 drops 0, 1, 4, 7, i, l and y, and each ID is one character longer. The functions are the same, and the new characters are all in the old alphabet. Before you upgrade, check for:
+
+- **Lengths:** any column, validation rule or route that expects exactly 13, 9 or 7 characters. To keep a length, use `createId`, for example `createId(7)`.
+- **`ALPHABET`:** any code that uses it to validate stored IDs or to derive an ID from a hash. Old IDs contain characters the new alphabet leaves out, so keep the 1.x alphabet there: `0123456789abcdefghijlmnopqrstuy`.
 
 ## License
 
