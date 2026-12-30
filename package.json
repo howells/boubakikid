@@ -1,16 +1,21 @@
 {
   "name": "boubakikid",
   "version": "1.0.1",
-  "description": "Pleasant, round ID generator based on bouba/kiki effect research",
+  "description": "Short random IDs that look round, without the spiky letters",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -46,7 +51,7 @@
     "url": "https://github.com/howells/boubakikid/issues"
   },
   "dependencies": {
-    "nanoid": "^5.1.11"
+    "nanoid": "^5.1.16"
   },
   "devDependencies": {
     "@howells/lint": "^0.1.6",

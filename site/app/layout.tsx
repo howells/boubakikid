@@ -8,6 +8,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://boubakikid.vercel.app"),
   title: "boubakikid",
   description: "Pleasant ID generator. No sharp edges.",
   openGraph: {
