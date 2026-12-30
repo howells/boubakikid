@@ -4,9 +4,9 @@ import { ALPHABET, createId, id, shortId, tinyId } from "./index";
 
 describe("boubakikid", () => {
   it("generates IDs of correct length", () => {
-    expect(id()).toHaveLength(13);
-    expect(shortId()).toHaveLength(9);
-    expect(tinyId()).toHaveLength(7);
+    expect(id()).toHaveLength(14);
+    expect(shortId()).toHaveLength(10);
+    expect(tinyId()).toHaveLength(8);
   });
 
   it("generates unique IDs", () => {
@@ -23,17 +23,15 @@ describe("boubakikid", () => {
     }
   });
 
-  it("excludes angular characters", () => {
-    expect(ALPHABET).not.toContain("k");
-    expect(ALPHABET).not.toContain("v");
-    expect(ALPHABET).not.toContain("w");
-    expect(ALPHABET).not.toContain("x");
-    expect(ALPHABET).not.toContain("z");
+  it("leaves out spiky, straight and look-alike characters", () => {
+    for (const char of "kvwxyzil1470") {
+      expect(ALPHABET).not.toContain(char);
+    }
   });
 
-  it("has the 31 characters the docs state", () => {
-    expect(ALPHABET).toHaveLength(31);
-    expect(new Set(ALPHABET).size).toBe(31);
+  it("has the 24 characters the docs state", () => {
+    expect(ALPHABET).toHaveLength(24);
+    expect(new Set(ALPHABET).size).toBe(24);
   });
 
   it("createId generates custom length", () => {

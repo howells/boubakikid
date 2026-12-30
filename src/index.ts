@@ -1,23 +1,24 @@
 import { customAlphabet } from "nanoid";
 
 /**
- * Soft alphabet: lowercase alphanumeric minus angular/spiky characters.
+ * Soft alphabet: lowercase letters and digits that look round.
  *
  * Named after the bouba/kiki effect, in which people match round-looking and
- * round-sounding words with round shapes. Excluded characters: k, v, w, x, z.
+ * round-sounding words with round shapes. Left out as spiky or straight:
+ * k, v, w, x, y, z, i, l, 1, 4, 7. Left out as a look-alike of o: 0.
  *
- * 31 characters → ~4.95 bits per character.
+ * 24 characters → ~4.58 bits per character.
  */
-const ALPHABET = "0123456789abcdefghijlmnopqrstuy";
+const ALPHABET = "235689abcdefghjmnopqrstu";
 
-/** Generate a 13-character ID (~64.4 bits of entropy). Good for database records and file keys. */
-export const id = customAlphabet(ALPHABET, 13);
+/** Generate a 14-character ID (~64.2 bits of entropy). Good for database records and file keys. */
+export const id = customAlphabet(ALPHABET, 14);
 
-/** Generate a 9-character ID (~44.6 bits of entropy). Good for public slugs and short codes, with a uniqueness check. Too short to be a secret. */
-export const shortId = customAlphabet(ALPHABET, 9);
+/** Generate a 10-character ID (~45.8 bits of entropy). Good for public slugs and short codes, with a uniqueness check. Too short to be a secret. */
+export const shortId = customAlphabet(ALPHABET, 10);
 
-/** Generate a 7-character ID (~34.7 bits of entropy). Good for small sets, with a uniqueness check. Too short to be a secret. */
-export const tinyId = customAlphabet(ALPHABET, 7);
+/** Generate an 8-character ID (~36.7 bits of entropy). Good for small sets, with a uniqueness check. Too short to be a secret. */
+export const tinyId = customAlphabet(ALPHABET, 8);
 
 /**
  * Create a custom ID generator with the boubakikid alphabet.
@@ -28,7 +29,7 @@ export const tinyId = customAlphabet(ALPHABET, 7);
  * @example
  * ```ts
  * const token = createId(21);
- * console.log(token()); // "giq24o5trjsc88h7lbeaq"
+ * console.log(token()); // "23raouhq65fe3ppdfnp9s"
  * ```
  */
 export function createId(length: number) {
